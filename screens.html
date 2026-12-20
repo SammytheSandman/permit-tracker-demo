@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permit tracker: the screens</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A demonstration of an open-source permit status tracker for state governments, from the Foundation for American Innovation, shown with invented data. Three pages of numbered steps with pictures of the real software: a short tour, every screen that the public and agency staff see, and one agency's first files from an exported list to a public page. A near-black cover, orange bands between parts, and white pages of serif text. Also called a product tour, demo walkthrough or explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap">
+<style>
+:root {
+  /* The Foundation for American Innovation's brand book, v03: a dark cover, an orange band to open each part,
+     white pages for the detail. Orange is a signal, used for rules, numbers and the boxes on the pictures.
+     Without the brand's typefaces, which come from Google Fonts, the page falls back to the reader's own. */
+  --orange: #FF4F00;
+  --cod: #121212;
+  --white: #FFFFFF;
+  --timberwolf: #D9D9D6;
+  --wash: #F3F3F1;
+  --soft: #55554F;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --condensed: "IBM Plex Sans Condensed", "IBM Plex Sans", "Arial Narrow", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4.25rem; scroll-behavior: smooth; }
+body { margin: 0; background: var(--white); color: var(--cod); font: 1.0625rem/1.5 var(--serif); }
+a { color: inherit; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:focus-visible, .screen:focus-visible, .wide:focus-visible, .typed:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.frame { max-width: 78rem; margin: 0 auto; padding: 0 1.25rem; }
+.label { font: 700 0.8125rem/1.4 var(--condensed); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.bar { background: var(--cod); color: var(--white); }
+.bar .frame { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2.5rem; min-height: 3.75rem; }
+.lockup { display: block; padding: 0.75rem 0; font: 600 1rem var(--sans); }
+.lockup svg { display: block; height: 2.125rem; width: auto; }
+.pages, .parts .frame { display: flex; gap: 0 1.75rem; flex-wrap: wrap; font: 400 0.9375rem var(--sans); }
+.pages { font-weight: 600; }
+.pages a, .parts a { text-decoration: none; padding: 0.8rem 0 0.65rem; border-bottom: 0.2rem solid transparent; }
+.pages a:hover, .parts a:hover { border-color: var(--white); }
+.pages a[aria-current], .parts a[aria-current] { border-color: var(--orange); }
+.parts { position: sticky; top: 0; z-index: 5; background: var(--cod); color: var(--white); border-top: 1px solid var(--soft); border-bottom: 2px solid var(--orange); }
+.parts a[aria-current] { font-weight: 600; }
+
+.cover { background: var(--cod); color: var(--white); padding: 4rem 0 3.25rem; }
+.cover .frame { display: grid; gap: 1.5rem; }
+.cover .label { color: var(--orange); }
+.cover h1 { font: 600 clamp(2.25rem, 5.2vw, 4rem)/1.1 var(--serif); letter-spacing: -0.02em; max-width: 17ch; }
+.cover .lead { font-size: 1.3125rem; line-height: 1.4; max-width: 56ch; }
+.cover .real { font: 400 0.9375rem/1.4 var(--sans); color: var(--timberwolf); max-width: 62ch; }
+.contents { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; border-top: 1px solid var(--orange); padding-top: 1.5rem; margin-top: 0.75rem; font: 400 0.9375rem/1.4 var(--sans); }
+.contents h2 { font: 700 0.8125rem/1.4 var(--condensed); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+.contents h2 a { text-decoration: none; }
+.contents ol { margin: 0.5rem 0 0; padding-left: 1.5rem; display: grid; gap: 0.3rem; }
+.contents li::marker { color: var(--timberwolf); font-variant-numeric: tabular-nums; }
+.contents li a { text-decoration-color: var(--soft); text-decoration-thickness: 1px; }
+.contents li a:hover { text-decoration-color: var(--orange); }
+
+.part { background: var(--orange); color: var(--cod); padding: 1.75rem 0 1.9rem; }
+.part h2 { font: 600 1.75rem/1.3 var(--serif); }
+.part .label { display: block; margin-bottom: 0.2rem; }
+
+.step { display: grid; gap: 1.25rem 3rem; padding: 3rem 0; border-bottom: 1px solid var(--timberwolf); grid-template-columns: minmax(0, 1fr); grid-template-areas: "words" "shown" "notes" "onward"; }
+.step:last-child { border-bottom: 0; }
+.words { grid-area: words; display: grid; gap: 0.75rem; align-content: start; }
+.words h3 { font: 600 1.5rem/1.3 var(--serif); }
+.count { color: var(--soft); display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.who { font: 600 0.75rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; padding: 0.1rem 0.55rem; border: 1px solid var(--cod); color: var(--cod); }
+.who-staff, .who-managers { background: var(--cod); color: var(--white); }
+.screen, .panel { grid-area: shown; margin: 0; min-width: 0; }
+/* A width of its own, or the figure is a sliver until its picture arrives and the page jumps. */
+.screen.phone { width: 100%; max-width: 25rem; justify-self: center; }
+.phone .canvas { min-width: 0; }
+.phone .swipe { display: none; }
+.screen { align-self: start; border: 1px solid var(--timberwolf); border-top: 3px solid var(--cod); background: var(--white); overflow-x: auto; }
+.canvas { position: relative; min-width: 40rem; }
+.swipe { display: none; color: var(--soft); font: 400 0.875rem var(--sans); padding: 0.5rem 0.75rem; border-top: 1px solid var(--timberwolf); position: sticky; left: 0; }
+.canvas img { display: block; width: 100%; height: auto; }
+.mark { position: absolute; display: flex; align-items: flex-start; border: 2px solid var(--orange); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.9); transition: background-color 0.15s; }
+.mark.on { background: rgb(255 79 0 / 0.14); }
+.mark b, .notes li::before { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--orange); color: var(--cod); font: 600 0.9375rem/1 var(--sans); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.9); }
+.mark b { flex: none; margin: -0.85rem 0 0 -0.85rem; }
+/* A number at the right end stays in view while its box runs off a narrow screen. */
+.mark.right { justify-content: flex-end; }
+.mark.right b { position: sticky; right: 0.5rem; margin: -0.85rem 0.5rem 0 0; }
+.notes { grid-area: notes; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; align-content: start; counter-reset: note; font: 400 0.9688rem/1.4 var(--sans); }
+.notes li { counter-increment: note; display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.7rem; padding: 0.15rem 0.3rem; margin: 0 -0.3rem; }
+.notes li::before { content: counter(note); box-shadow: none; }
+.notes li.on { background: rgb(255 79 0 / 0.14); }
+.onward { grid-area: onward; align-self: end; font: 600 0.9688rem/1.4 var(--sans); }
+.onward a::after { content: "\00a0\2193"; }
+
+.panel { display: grid; gap: 1.25rem; align-content: start; }
+.panel ul, .panel ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; max-width: 62ch; }
+.panel ol { padding-left: 1.5rem; }
+.panel ul li::marker { color: var(--orange); }
+.panel ol li::marker { font: 600 0.9375rem var(--sans); }
+.typed { background: var(--cod); color: var(--white); border-top: 3px solid var(--orange); overflow: auto; max-height: 34rem; }
+.typed pre { margin: 0; padding: 1rem 1.1rem 1.2rem; font: 400 0.8125rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.typed b { display: block; color: var(--orange); font-weight: 600; margin-bottom: 0.6rem; }
+.panel strong { font-weight: 600; }
+.wide { overflow-x: auto; border: 1px solid var(--timberwolf); border-top: 3px solid var(--cod); }
+table { border-collapse: collapse; width: 100%; font: 400 0.9688rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--timberwolf); vertical-align: top; }
+thead th { background: var(--wash); font: 700 0.8125rem/1.4 var(--condensed); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.file table { font: 400 0.8125rem/1.4 var(--mono); white-space: nowrap; }
+.file thead th { font: 600 0.8125rem/1.4 var(--mono); letter-spacing: 0; text-transform: none; }
+.file th, .file td { padding: 0.55rem 0.6rem; }
+
+.close { background: var(--cod); color: var(--white); padding: 3.25rem 0 0; }
+.actions { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); list-style: none; margin: 0; padding: 0 0 3rem; counter-reset: action; }
+.close h2 { font: 600 2rem/1.2 var(--serif); letter-spacing: -0.01em; margin-bottom: 1.75rem; }
+.actions li { counter-increment: action; border-top: 1px solid var(--orange); padding-top: 0.9rem; display: grid; gap: 0.35rem; align-content: start; }
+.actions li::before { content: counter(action); color: var(--orange); font: 700 0.8125rem/1.4 var(--condensed); letter-spacing: 0.08em; }
+.actions h3 { font: 600 1.125rem/1.3 var(--sans); }
+.actions p { max-width: 44ch; }
+.then { border-top: 1px solid var(--orange); padding: 1.1rem 0 1.4rem; font: 600 1.125rem/1.4 var(--sans); display: grid; gap: 0.2rem; }
+.then .label { color: var(--orange); }
+.foot { border-top: 1px solid var(--orange); padding: 1.25rem 0 2rem; display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1.25rem; align-items: start; color: var(--timberwolf); font: 400 0.8125rem/1.5 var(--sans); }
+.logomark svg { display: block; width: 1.375rem; height: auto; }
+.foot div { display: grid; gap: 0.3rem; max-width: 86ch; }
+.foot .contact { color: var(--white); }
+
+@media (max-width: 41.9rem) {
+  .parts { position: static; }
+  .bar .frame, .pages, .parts .frame { gap: 0 1.5rem; }
+  .pages a, .parts a { padding: 0.5rem 0 0.6rem; }
+  html { scroll-padding-top: 1rem; }
+  .swipe { display: block; }
+  .cover { padding: 2.5rem 0 2.25rem; }
+  .step { padding: 2.25rem 0; }
+}
+@media (min-width: 62rem) {
+  .step { grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "words shown" "notes shown" "onward shown"; }
+  .canvas { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mark { transition: none; } }
+@media print {
+  /* Browsers print no backgrounds unless asked. So the dark blocks become dark type on white paper,
+     nothing scrolls, and the links that only move about the page are left out. */
+  .pages, .parts, .onward, .then, .swipe { display: none; }
+  .step { break-inside: avoid; }
+  .typed { max-height: none; overflow: visible; border: 1px solid var(--timberwolf); border-top: 3px solid var(--orange); }
+  .screen, .wide { overflow: visible; }
+  .canvas { min-width: 0; }
+  .file table { white-space: normal; }
+  .bar, .cover, .close, .typed, .who-staff, .who-managers { background: none; color: var(--cod); }
+  .part { background: none; border-top: 0.4rem solid var(--orange); }
+  .cover .label, .contents h2, .typed b, .actions li::before { color: var(--cod); }
+  .cover .real, .foot, .contents li::marker { color: var(--soft); }
+  .foot .contact { color: var(--cod); }
+  .lockup svg, .logomark svg { filter: invert(1); }
+  .mark b, .notes li::before { border: 2px solid var(--orange); }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="frame">
+    <span class="lockup" role="img" aria-label="Foundation for American Innovation"><svg width="1920" height="425" viewBox="0 0 1920 425" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M180.199 0L352.759 211.88L180.199 423.76V0Z" fill="#FFFFFF"/>
+<path d="M0 0L172.56 211.88L0 423.76V0Z" fill="#FFFFFF"/>
+<path d="M449.131 195.548V104.618H477.581V81.6081H449.131V28.7581H481.411V3.82812H417.121V195.548H449.131Z" fill="#FFFFFF"/>
+<path d="M529.68 0C503.96 0 492.75 14.24 492.75 33.69V163.78C492.75 187.61 505.61 199.66 529.68 199.66C553.75 199.66 567.43 187.61 567.43 165.42V33.69C567.43 15.89 554.3 0 529.68 0ZM529.95 29.58C534.05 29.58 536.24 31.5 536.24 36.43V163.79C536.24 169.54 534.87 172.28 530.22 172.28C525.84 172.28 524.2 169.82 524.2 163.79L523.93 36.43C523.93 31.77 526.12 29.58 529.95 29.58Z" fill="#FFFFFF"/>
+<path d="M622.07 3.82812V163.778C622.07 169.528 620.7 172.268 616.05 172.268C611.67 172.268 610.03 169.808 610.03 163.778V3.82812H578.57V163.778C578.57 187.608 591.43 199.658 615.5 199.658C639.57 199.658 653.25 187.608 653.25 165.418V3.82812H622.06H622.07Z" fill="#FFFFFF"/>
+<path d="M664.561 3.82812V195.548H692.461V82.9781L718.451 195.548H750.731V3.82812H723.371V103.248L702.031 3.82812H664.551H664.561Z" fill="#FFFFFF"/>
+<path d="M761.799 3.82812V195.548H806.389C827.179 195.548 836.479 186.508 836.479 167.338V33.6881C836.479 15.3381 827.449 3.83812 806.659 3.83812H761.789L761.799 3.82812ZM792.989 171.448V28.4781H798.459C802.839 28.4781 805.299 31.2181 805.299 36.6981V165.698C805.299 169.528 803.389 171.448 799.829 171.448H792.989Z" fill="#FFFFFF"/>
+<path d="M861.418 3.82812L840.898 195.548H869.618L874.818 142.958H893.968L898.888 195.548H928.978L907.928 3.82812H861.418ZM884.668 41.8981L891.778 119.138H877.008L884.668 41.8981Z" fill="#FFFFFF"/>
+<path d="M995.862 3.82812H919.262V28.4781H941.152V195.548H973.982V28.4781H995.872V3.82812H995.862Z" fill="#FFFFFF"/>
+<path d="M1003.81 3.5625V195.553H1036.64V3.5625H1003.81Z" fill="#FFFFFF"/>
+<path d="M1085.1 0C1059.38 0 1048.17 14.24 1048.17 33.69V163.78C1048.17 187.61 1061.03 199.66 1085.1 199.66C1109.17 199.66 1122.85 187.61 1122.85 165.42V33.69C1122.85 15.89 1109.72 0 1085.1 0ZM1085.38 29.58C1089.48 29.58 1091.67 31.5 1091.67 36.43V163.79C1091.67 169.54 1090.31 172.28 1085.65 172.28C1081.28 172.28 1079.64 169.82 1079.64 163.79L1079.36 36.43C1079.36 31.77 1081.56 29.58 1085.38 29.58Z" fill="#FFFFFF"/>
+<path d="M1133.36 3.82812V195.548H1161.27V82.9781L1187.25 195.548H1219.53V3.82812H1192.17V103.248L1170.84 3.82812H1133.35H1133.36Z" fill="#FFFFFF"/>
+<path d="M1301.95 195.548V104.618H1330.4V81.6081H1301.95V28.7581H1334.23V3.82812H1269.94V195.548H1301.95Z" fill="#FFFFFF"/>
+<path d="M1377.01 0C1351.29 0 1340.08 14.24 1340.08 33.69V163.78C1340.08 187.61 1352.94 199.66 1377.01 199.66C1401.08 199.66 1414.76 187.61 1414.76 165.42V33.69C1414.76 15.89 1401.63 0 1377.01 0ZM1377.29 29.58C1381.38 29.58 1383.58 31.5 1383.58 36.43V163.79C1383.58 169.54 1382.21 172.28 1377.56 172.28C1373.19 172.28 1371.55 169.82 1371.55 163.79L1371.27 36.43C1371.27 31.77 1373.46 29.58 1377.29 29.58Z" fill="#FFFFFF"/>
+<path d="M1425.84 3.82812V195.548H1455.94V103.528H1460.86C1465.79 103.528 1469.35 106.268 1469.35 113.658V179.388C1469.35 190.348 1471.81 193.078 1474.28 195.548H1504.92C1502.18 193.358 1499.72 188.428 1499.72 182.398V116.118C1499.72 100.228 1488.5 92.5681 1476.19 92.2881C1488.5 91.1881 1500.82 81.0581 1500.82 64.0781V34.2281C1500.82 17.2481 1488.78 3.82812 1469.08 3.82812H1425.86H1425.84ZM1455.94 28.7481H1461.95C1465.23 28.7481 1469.34 30.1181 1469.34 37.5081V73.1081C1469.34 77.2181 1466.88 81.5981 1461.67 81.5981H1455.93V28.7581L1455.94 28.7481Z" fill="#FFFFFF"/>
+<path d="M416.821 228.312L396.301 420.033H425.021L430.221 367.443H449.371L454.291 420.033H484.381L463.321 228.312H416.811H416.821ZM440.071 266.383L447.181 343.612H432.411L440.071 266.383Z" fill="#FFFFFF"/>
+<path d="M494.621 228.312V420.033H521.981V302.263L543.871 420.033H566.301L586.001 302.533V420.033H613.361V228.312H571.781L555.911 332.393L540.861 228.312H494.631H494.621Z" fill="#FFFFFF"/>
+<path d="M689.342 420.033V395.112H658.432V329.103H686.882V306.092H658.432V253.232H690.712V228.312H626.422V420.033H689.342Z" fill="#FFFFFF"/>
+<path d="M703.049 228.307V420.027H733.139V327.997H738.059C742.979 327.997 746.539 330.737 746.539 338.127V403.857C746.539 414.817 748.999 417.547 751.459 420.017H782.099C779.369 417.827 776.899 412.897 776.899 406.867V340.587C776.899 324.707 765.679 317.037 753.369 316.757C765.679 315.667 777.989 305.527 777.989 288.547V258.697C777.989 241.717 765.949 228.297 746.259 228.297H703.039L703.049 228.307ZM733.139 253.227H739.159C742.439 253.227 746.549 254.597 746.549 261.987V297.597C746.549 301.707 744.089 306.087 738.889 306.087H733.149V253.227H733.139Z" fill="#FFFFFF"/>
+<path d="M790.031 228.039V420.029H822.861V228.039H790.031Z" fill="#FFFFFF"/>
+<path d="M878.092 294.317H907.912V255.977C907.912 238.177 896.152 224.477 871.532 224.477C846.912 224.477 834.602 238.717 834.602 258.167V388.257C834.602 412.087 847.462 424.137 871.532 424.137C895.602 424.137 907.912 412.087 907.912 389.897V343.887H878.092V388.257C878.092 394.007 876.722 396.747 872.072 396.747C867.692 396.747 866.052 394.287 866.052 388.257L865.782 260.897C865.782 256.237 867.972 254.047 871.802 254.047C875.902 254.047 878.092 255.967 878.092 260.897V294.307V294.317Z" fill="#FFFFFF"/>
+<path d="M933.02 228.312L912.5 420.033H941.22L946.42 367.443H965.57L970.49 420.033H1000.58L979.52 228.312H933.01H933.02ZM956.27 266.383L963.38 343.612H948.61L956.27 266.383Z" fill="#FFFFFF"/>
+<path d="M1009.22 228.312V420.033H1037.12V307.462L1063.11 420.033H1095.39V228.312H1068.03V327.733L1046.69 228.312H1009.22Z" fill="#FFFFFF"/>
+<path d="M1144.73 228.039V420.029H1177.56V228.039H1144.73Z" fill="#FFFFFF"/>
+<path d="M1189.27 228.312V420.033H1217.17V307.462L1243.16 420.033H1275.44V228.312H1248.08V327.733L1226.74 228.312H1189.27Z" fill="#FFFFFF"/>
+<path d="M1287.26 228.312V420.033H1315.16V307.462L1341.15 420.033H1373.42V228.312H1346.06V327.733L1324.73 228.312H1287.26Z" fill="#FFFFFF"/>
+<path d="M1421.43 224.479C1395.71 224.479 1384.5 238.719 1384.5 258.169V388.259C1384.5 412.089 1397.36 424.139 1421.43 424.139C1445.5 424.139 1459.18 412.089 1459.18 389.899V258.159C1459.18 240.359 1446.06 224.469 1421.43 224.469V224.479ZM1421.71 254.059C1425.81 254.059 1428 255.979 1428 260.909V388.269C1428 394.019 1426.64 396.759 1421.99 396.759C1417.61 396.759 1415.97 394.299 1415.97 388.269L1415.69 260.909C1415.69 256.249 1417.89 254.059 1421.71 254.059Z" fill="#FFFFFF"/>
+<path d="M1493.99 228.312H1463.89L1484.96 420.033H1531.46L1551.98 228.312H1523.26L1508.48 380.592L1493.98 228.312H1493.99Z" fill="#FFFFFF"/>
+<path d="M1563.27 228.312L1542.75 420.033H1571.47L1576.67 367.443H1595.82L1600.75 420.033H1630.85L1609.78 228.312H1563.28H1563.27ZM1586.52 266.383L1593.63 343.612H1578.85L1586.52 266.383Z" fill="#FFFFFF"/>
+<path d="M1698.81 228.312H1622.22V252.963H1644.11V420.033H1676.94V252.963H1698.82V228.312H1698.81Z" fill="#FFFFFF"/>
+<path d="M1706.75 228.039V420.029H1739.58V228.039H1706.75Z" fill="#FFFFFF"/>
+<path d="M1785.88 224.479C1760.16 224.479 1748.95 238.719 1748.95 258.169V388.259C1748.95 412.089 1761.81 424.139 1785.88 424.139C1809.95 424.139 1823.63 412.089 1823.63 389.899V258.159C1823.63 240.359 1810.5 224.469 1785.88 224.469V224.479ZM1786.16 254.059C1790.26 254.059 1792.45 255.979 1792.45 260.909V388.269C1792.45 394.019 1791.09 396.759 1786.43 396.759C1782.06 396.759 1780.42 394.299 1780.42 388.269L1780.14 260.909C1780.14 256.249 1782.34 254.059 1786.16 254.059Z" fill="#FFFFFF"/>
+<path d="M1833.82 228.312V420.033H1861.73V307.462L1887.71 420.033H1919.99V228.312H1892.63V327.733L1871.3 228.312H1833.81H1833.82Z" fill="#FFFFFF"/>
+</svg>
+</span>
+    <nav class="pages" aria-label="Pages of this demonstration"><a href="index.html">The tour</a><a href="screens.html" aria-current="page">The screens</a><a href="start.html">A first file</a></nav>
+  </div>
+</header>
+<nav class="parts" aria-label="Parts of this page"><div class="frame"><a href="#anyone">What anyone can open</a><a href="#staff">What staff see</a><a href="#files">Where files come in</a><a href="#setup">What an administrator sets</a></div></nav>
+<main>
+  <div class="cover">
+    <div class="frame">
+      <p class="label">State permitting &middot; The screens</p>
+      <h1>The screens of the tracker, one by one</h1>
+      <p class="lead">This page shows the pages of the software: what anyone can open, what staff see after they log in, where files come in, and what an administrator sets.</p>
+      <p class="real">Every picture shows the working software. The applications, the agencies and the state are invented. Not shown: the forms that add or change one record, the page of one load, the lists of groups and of state identities, which are empty here, the password and error pages, and a legal deadline, which appears only after a state&#x27;s counsel has signed its settings.</p>
+      <div class="contents"><div><h2><a href="#anyone">What anyone can open</a></h2><ol start="1"><li><a href="#step-1">Search</a></li><li><a href="#step-2">What each agency shares</a></li><li><a href="#step-3">One application: where it stands</a></li><li><a href="#step-4">One application: each step against its target</a></li><li><a href="#step-5">One application: changes of status</a></li><li><a href="#step-6">The same page on a phone</a></li><li><a href="#step-7">Download the data</a></li><li><a href="#step-8">The same records for other software</a></li></ol></div><div><h2><a href="#staff">What staff see</a></h2><ol start="9"><li><a href="#step-9">Log in</a></li><li><a href="#step-10">The first staff page</a></li><li><a href="#step-11">Work waiting</a></li><li><a href="#step-12">Late, or due soon</a></li><li><a href="#step-13">Time taken</a></li><li><a href="#step-14">Time taken at each step</a></li><li><a href="#step-15">My teams</a></li></ol></div><div><h2><a href="#files">Where files come in</a></h2><ol start="16"><li><a href="#step-16">Feeds</a></li><li><a href="#step-17">A feed&#x27;s settings</a></li><li><a href="#step-18">Upload a file</a></li><li><a href="#step-19">The result of a check</a></li><li><a href="#step-20">A file that is held</a></li><li><a href="#step-21">The log of loads</a></li></ol></div><div><h2><a href="#setup">What an administrator sets</a></h2><ol start="22"><li><a href="#step-22">Mailboxes for reminders</a></li><li><a href="#step-23">Reviewers and their teams</a></li><li><a href="#step-24">Teams and their managers</a></li><li><a href="#step-25">Staff logins</a></li></ol></div></div>
+    </div>
+  </div>
+<div class="part" id="anyone"><div class="frame"><h2><span class="label">Part 1 of 4</span> What anyone can open</h2></div></div><div class="frame">
+<section class="step" id="step-1" aria-labelledby="step-1-title"><div class="words"><p class="count label"><span class="who who-public">Public page</span> Step 1 of 25</p><h3 id="step-1-title">Search</h3><p>The first page lists every application. Anyone can filter by number, agency, permit type, place, decision or date. A search is an ordinary address, so it can be saved or sent.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 1"><div class="canvas"><img src="screen-1.png" width="1100" height="873" alt="The search page: boxes to filter by application number, agency, permit type, location, decision and date received, then a table of applications with permit type, agency, location, status, date received and days open."><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-2">Next: What each agency shares</a></p></section>
+<section class="step" id="step-2" aria-labelledby="step-2-title"><div class="words"><p class="count label"><span class="who who-public">Public page</span> Step 2 of 25</p><h3 id="step-2-title">What each agency shares</h3><p>The foot of the search page names each agency, how much it sends, and the date of its data. A reader can tell an agency that sends only a status from one that sends every step.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 2"><div class="canvas"><img src="screen-2.png" width="1100" height="329" alt="A table headed About this data, with a row for each agency: its number of applications, what it shares, the date of its data and when it was last refreshed." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-3">Next: One application: where it stands</a></p></section>
+<section class="step" id="step-3" aria-labelledby="step-3-title"><div class="words"><p class="count label"><span class="who who-public">Public page</span> Step 3 of 25</p><h3 id="step-3-title">One application: where it stands</h3><p>The top of the page gives the status in the agency&#x27;s words, who holds the application today, and the next step with its target date.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 3"><div class="canvas"><img src="screen-3.png" width="1000" height="544" alt="The page of one permit application. A box at the top gives its status, says how many days it has been open and who has held it since what date, and names the next step and its target date. Below are its county, the date received and the original target." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-4">Next: One application: each step against its target</a></p></section>
+<section class="step" id="step-4" aria-labelledby="step-4-title"><div class="words"><p class="count label"><span class="who who-public">Public page</span> Step 4 of 25</p><h3 id="step-4-title">One application: each step against its target</h3><p>A chart and a table give the same dates. A late step is marked late. The page then counts the days each party held the application.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 4"><div class="canvas"><img src="screen-4.png" width="1000" height="643" alt="A chart of the application&#x27;s steps, with a target bar for each and an actual bar for each that has begun, then a table of the same steps with who held each, its dates and its result. A step that finished late is marked late, with the number of days. Below are the days the agency has held the application and the days the applicant has held it." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-5">Next: One application: changes of status</a></p></section>
+<section class="step" id="step-5" aria-labelledby="step-5-title"><div class="words"><p class="count label"><span class="who who-public">Public page</span> Step 5 of 25</p><h3 id="step-5-title">One application: changes of status</h3><p>The tracker compares each file with the last. It lists every change of status it saw, and says plainly that the change itself may have come earlier. This one is a Parks Agency application.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 5"><div class="canvas"><img src="screen-5.png" width="1000" height="391" alt="The foot of an application&#x27;s page. A table headed Status changes gives the date a change was seen, the old status and the new one. Below, a note says what the agency shares and the date of the data." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-6">Next: The same page on a phone</a></p></section>
+<section class="step" id="step-6" aria-labelledby="step-6-title"><div class="words"><p class="count label"><span class="who who-public">Public page</span> Step 6 of 25</p><h3 id="step-6-title">The same page on a phone</h3><p>Every public page fits a narrow screen and works without JavaScript. Tables turn into stacked lists.</p></div><figure class="screen phone" tabindex="0" aria-label="Picture for step 6"><div class="canvas"><img src="screen-6.png" width="390" height="895" alt="The top of an application&#x27;s page at the width of a phone: the number, the permit type and agency, the status box, and the details below it in one column." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-7">Next: Download the data</a></p></section>
+<section class="step" id="step-7" aria-labelledby="step-7-title"><div class="words"><p class="count label"><span class="who who-public">Public page</span> Step 7 of 25</p><h3 id="step-7-title">Download the data</h3><p>One page offers every application, every dated step and the step targets that agencies sent, as spreadsheet files. It tells Excel users how to open them.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 7"><div class="canvas"><img src="screen-7.png" width="1000" height="694" alt="The page Download the data. It links to three spreadsheet files, says how to open them in Excel, lists what each agency has sent, and gives programmers links to the API and to the file that describes it." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-8">Next: The same records for other software</a></p></section>
+<section class="step" id="step-8" aria-labelledby="step-8-title"><div class="words"><p class="count label"><span class="who who-public">Public page</span> Step 8 of 25</p><h3 id="step-8-title">The same records for other software</h3><p>The API needs no key. It answers the same searches as the site, in JSON. Legal deadlines are on the pages only. An OpenAPI file describes the API.</p></div><div class="panel"><div class="typed" tabindex="0" role="region" aria-label="What the tracker gave at step 8"><pre><b>One application, as the API answers</b>{
+  &quot;id&quot;: 400,
+  &quot;details&quot;: &quot;https://permits.example.gov/api/v1/applications/400/&quot;,
+  &quot;page&quot;: &quot;https://permits.example.gov/applications/400/&quot;,
+  &quot;application&quot;: {
+    &quot;agency&quot;: &quot;Water Agency&quot;,
+    &quot;application_number&quot;: &quot;WA-2026-000290&quot;,
+    &quot;application_type&quot;: &quot;Water individual permit&quot;,
+    &quot;received_date&quot;: &quot;2026-10-16&quot;,
+    &quot;status_raw&quot;: &quot;Technical review&quot;,
+    &quot;decision_date&quot;: null,
+    &quot;completeness_date&quot;: &quot;2026-11-07&quot;,
+    &quot;locality&quot;: &quot;Larch County&quot;,
+    &quot;original_target_date&quot;: &quot;2027-02-13&quot;
+  },
+  &quot;data_date&quot;: &quot;2026-12-20&quot;,
+  &quot;refreshed&quot;: &quot;2026-12-20T01:09:56.694Z&quot;,
+  &quot;stale&quot;: false,
+  &quot;events&quot;: [
+    {
+      &quot;agency&quot;: &quot;Water Agency&quot;,
+      &quot;application_number&quot;: &quot;WA-2026-000290&quot;,
+      &quot;application_type&quot;: &quot;Water individual permit&quot;,
+      &quot;step_code&quot;: &quot;applicant_response&quot;,
+      &quot;occurrence&quot;: 1,
+      &quot;event_type&quot;: &quot;started&quot;,
+      &quot;event_date&quot;: &quot;2026-11-07&quot;,
+      &quot;assignee_type&quot;: &quot;applicant&quot;,
+      &quot;provenance&quot;: &quot;reported&quot;,
+      &quot;received_date&quot;: &quot;2026-10-16&quot;
+    },
+    {
+      &quot;agency&quot;: &quot;Water Agency&quot;,
+      &quot;application_number&quot;: &quot;WA-2026-000290&quot;,
+      &quot;application_type&quot;: &quot;Water individual permit&quot;,
+      &quot;step_code&quot;: &quot;completeness&quot;,
+      &quot;occurrence&quot;: 1,
+      &quot;event_type&quot;: &quot;completed&quot;,
+      &quot;event_date&quot;: &quot;2026-11-07&quot;,
+      &quot;assignee_type&quot;: &quot;agency&quot;,
+      &quot;provenance&quot;: &quot;reported&quot;,
+      &quot;received_date&quot;: &quot;2026-10-16&quot;
+    },
+    {
+      &quot;agency&quot;: &quot;Water Agency&quot;,
+      &quot;application_number&quot;: &quot;WA-2026-000290&quot;,
+      &quot;application_type&quot;: &quot;Water individual permit&quot;,
+      &quot;step_code&quot;: &quot;applicant_response&quot;,
+      &quot;occurrence&quot;: 1,
+      &quot;event_type&quot;: &quot;completed&quot;,
+      &quot;event_date&quot;: &quot;2026-11-30&quot;,
+      &quot;assignee_type&quot;: &quot;applicant&quot;,
+      &quot;provenance&quot;: &quot;reported&quot;,
+      &quot;received_date&quot;: &quot;2026-10-16&quot;
+    },
+    {
+      &quot;agency&quot;: &quot;Water Agency&quot;,
+      &quot;application_number&quot;: &quot;WA-2026-000290&quot;,
+      &quot;application_type&quot;: &quot;Water individual permit&quot;,
+      &quot;step_code&quot;: &quot;completeness&quot;,
+      &quot;occurrence&quot;: 1,
+      &quot;event_type&quot;: &quot;started&quot;,
+      &quot;event_date&quot;: &quot;2026-10-16&quot;,
+      &quot;assignee_type&quot;: &quot;agency&quot;,
+      &quot;provenance&quot;: &quot;reported&quot;,
+      &quot;received_date&quot;: &quot;2026-10-16&quot;
+    },
+    {
+      &quot;agency&quot;: &quot;Water Agency&quot;,
+      &quot;application_number&quot;: &quot;WA-2026-000290&quot;,
+      &quot;application_type&quot;: &quot;Water individual permit&quot;,
+      &quot;step_code&quot;: &quot;technical_review&quot;,
+      &quot;occurrence&quot;: 1,
+      &quot;event_type&quot;: &quot;started&quot;,
+      &quot;event_date&quot;: &quot;2026-11-30&quot;,
+      &quot;assignee_type&quot;: &quot;agency&quot;,
+      &quot;provenance&quot;: &quot;reported&quot;,
+      &quot;received_date&quot;: &quot;2026-10-16&quot;
+    }
+  ],
+  &quot;targets&quot;: [],
+  &quot;worked_out&quot;: {
+    &quot;days_elapsed&quot;: 65,
+    &quot;days_by_party&quot;: {
+      &quot;agency&quot;: 42,
+      &quot;applicant&quot;: 23
+    },
+    &quot;original_target_date&quot;: &quot;2027-02-13&quot;,
+    &quot;revised_target_date&quot;: null,
+    &quot;targets_set_by&quot;: &quot;agency&quot;,
+    &quot;step_targets&quot;: [
+      {
+        &quot;step_code&quot;: &quot;completeness&quot;,
+        &quot;substep_code&quot;: &quot;&quot;,
+        &quot;occurrence&quot;: 1,
+        &quot;target_start&quot;: &quot;2026-10-16&quot;,
+        &quot;target_date&quot;: &quot;2026-10-31&quot;
+      },
+      {
+        &quot;step_code&quot;: &quot;applicant_response&quot;,
+        &quot;substep_code&quot;: &quot;&quot;,
+        &quot;occurrence&quot;: 1,
+        &quot;target_start&quot;: &quot;2026-10-31&quot;,
+        &quot;target_date&quot;: &quot;2026-11-15&quot;
+      },
+      {
+        &quot;step_code&quot;: &quot;technical_review&quot;,
+        &quot;substep_code&quot;: &quot;&quot;,
+        &quot;occurrence&quot;: 1,
+        &quot;target_start&quot;: &quot;2026-11-15&quot;,
+        &quot;target_date&quot;: &quot;2027-01-14&quot;
+      },
+      {
+        &quot;step_code&quot;: &quot;public_notice&quot;,
+        &quot;substep_code&quot;: &quot;&quot;,
+        &quot;occurrence&quot;: 1,
+        &quot;target_start&quot;: &quot;2027-01-14&quot;,
+        &quot;target_date&quot;: &quot;2027-02-13&quot;
+      }
+    ]
+  }
+}</pre></div></div><p class="onward"><a href="#step-9">Next: Log in</a></p></section>
+</div>
+<div class="part" id="staff"><div class="frame"><h2><span class="label">Part 2 of 4</span> What staff see</h2></div></div><div class="frame">
+<section class="step" id="step-9" aria-labelledby="step-9-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 9 of 25</p><h3 id="step-9-title">Log in</h3><p>Staff pages sit behind a login. A password has at least 15 characters. A state can turn on single sign-on, and passwords then stop working.</p></div><figure class="screen phone" tabindex="0" aria-label="Picture for step 9"><div class="canvas"><img src="screen-9.png" width="394" height="301" alt="The staff login page: a box for the user name, a box for the password, and a Log in button." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-10">Next: The first staff page</a></p></section>
+<section class="step" id="step-10" aria-labelledby="step-10-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 10 of 25</p><h3 id="step-10-title">The first staff page</h3><p>It links to the reports, and lists what this login may open. An administrator sets that for each login. This login is an administrator&#x27;s, so the list is complete.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 10"><div class="canvas"><img src="screen-10.png" width="680" height="574" alt="The first staff page. Links to Work waiting, Time taken and My teams stand above lists headed Authentication and authorization, Staff and Store, each with its pages." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-11">Next: Work waiting</a></p></section>
+<section class="step" id="step-11" aria-labelledby="step-11-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 11 of 25</p><h3 id="step-11-title">Work waiting</h3><p>One row for each step of each permit type: who holds it, how many are open, how many are late, and how long the oldest has waited. It can show one agency or all.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 11"><div class="canvas"><img src="screen-11.png" width="940" height="670" alt="The staff report Work waiting, showing one agency: a table with a row for each step of each permit type, who holds it, how many are open, how many are late, and the median and longest days open." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-12">Next: Late, or due soon</a></p></section>
+<section class="step" id="step-12" aria-labelledby="step-12-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 12 of 25</p><h3 id="step-12-title">Late, or due soon</h3><p>Lower on the same page, a list names each application that is late or due within 14 days. It includes legal deadlines, even one that the state keeps off the public pages.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 12"><div class="canvas"><img src="screen-12.png" width="940" height="430" alt="A table headed Late, or due within 14 days. Each row gives an application, its permit type, what is due, who holds it, the due date and the days late." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-13">Next: Time taken</a></p></section>
+<section class="step" id="step-13" aria-labelledby="step-13-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 13 of 25</p><h3 id="step-13-title">Time taken</h3><p>For applications decided in the last year: the median days, the days that cover nine in ten, the share that met target, and agency time apart from applicant time.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 13"><div class="canvas"><img src="screen-13.png" width="940" height="396" alt="The staff report Time taken, showing one agency: for each permit type, the number decided, the median days, the days within which nine in ten were decided, the share that met target, and the median days with the agency and with the applicant." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-14">Next: Time taken at each step</a></p></section>
+<section class="step" id="step-14" aria-labelledby="step-14-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 14 of 25</p><h3 id="step-14-title">Time taken at each step</h3><p>The same report then takes each step in turn, so a slow step shows even where the whole permit meets its target.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 14"><div class="canvas"><img src="screen-14.png" width="940" height="406" alt="A table headed Steps of those applications, showing one agency. Each row gives a step of a permit type, how many times it finished, the median days, the days that cover nine in ten, and the share that met target." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-15">Next: My teams</a></p></section>
+<section class="step" id="step-15" aria-labelledby="step-15-title"><div class="words"><p class="count label"><span class="who who-managers">Managers only</span> Step 15 of 25</p><h3 id="step-15-title">My teams</h3><p>A manager sees the reviewers of the teams they manage, and no others. Open work is weighed by the target days of each step and set against the team&#x27;s median. The page is optional.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 15"><div class="canvas"><img src="screen-15.png" width="940" height="278" alt="The managers&#x27; page for one team of four reviewers, shown by code. For each: open steps, late steps, work in hand in standard days, that work compared with the team&#x27;s median, steps finished in the last year, the share that met target, and the time used." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-16">Next: Feeds</a></p></section>
+</div>
+<div class="part" id="files"><div class="frame"><h2><span class="label">Part 3 of 4</span> Where files come in</h2></div></div><div class="frame">
+<section class="step" id="step-16" aria-labelledby="step-16-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 16 of 25</p><h3 id="step-16-title">Feeds</h3><p>A feed is one file that an agency sends again and again. The list gives each feed&#x27;s agency and the date of its data, with a link to upload the next file.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 16"><div class="canvas"><img src="screen-16.png" width="881" height="162" alt="The staff page Feeds: a table with a row for each feed, giving its name, its agency, the date of its data and a link to upload a file." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-17">Next: A feed&#x27;s settings</a></p></section>
+<section class="step" id="step-17" aria-labelledby="step-17-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 17 of 25</p><h3 id="step-17-title">A feed&#x27;s settings</h3><p>Each feed has a short name, the agency&#x27;s name as the public should see it, and a box for a column map. The map says which of the agency&#x27;s columns holds which field.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 17"><div class="canvas"><img src="screen-17.png" width="881" height="520" alt="The settings of one feed: boxes for its name, its agency and its column map, with Save buttons below." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-18">Next: Upload a file</a></p></section>
+<section class="step" id="step-18" aria-labelledby="step-18-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 18 of 25</p><h3 id="step-18-title">Upload a file</h3><p>Choose the applications file, and a file of dated steps if there is one. Files may be CSV or Excel, up to 50 MB each. Give the date of the data. Then check, or load.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 18"><div class="canvas"><img src="screen-18.png" width="881" height="367" alt="The staff upload page: places to choose an applications file and a file of dated steps, a box for the date of the data, and two buttons, Check only and Load." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-19">Next: The result of a check</a></p></section>
+<section class="step" id="step-19" aria-labelledby="step-19-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 19 of 25</p><h3 id="step-19-title">The result of a check</h3><p>A check changes nothing. It says what a load would add, change and remove, counts the problems by kind, and lists the first 100 by row.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 19"><div class="canvas"><img src="screen-19.png" width="881" height="442" alt="The staff upload page after checking a file. It says nothing was changed and what loading the file would do, counts the problems of each kind, and lists the first of them, each with its row." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-20">Next: A file that is held</a></p></section>
+<section class="step" id="step-20" aria-labelledby="step-20-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 20 of 25</p><h3 id="step-20-title">A file that is held</h3><p>A file that drops more than 10 percent of a feed&#x27;s applications, and at least 5, changes nothing. The page says how many are missing. To take them off the site, a person chooses the file again and ticks a box.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 20"><div class="canvas"><img src="screen-20.png" width="881" height="480" alt="The staff upload page after a file was held. A note says that nothing was changed and how many applications are missing from the file. The form below it now has a box to tick: Take the missing applications off the site." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-21">Next: The log of loads</a></p></section>
+<section class="step" id="step-21" aria-labelledby="step-21-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 21 of 25</p><h3 id="step-21-title">The log of loads</h3><p>Every load is on record: when it came, by which route, what it changed, and the share of its rows that had a problem. A held file is marked.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 21"><div class="canvas"><img src="screen-21.png" width="1015" height="316" alt="The staff page Loads: a table with a row for each file loaded, giving its feed, the date of its data, what it changed or that it was held, the problems found, the share of rows with a problem, when it came, who loaded it and by which route." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-22">Next: Mailboxes for reminders</a></p></section>
+</div>
+<div class="part" id="setup"><div class="frame"><h2><span class="label">Part 4 of 4</span> What an administrator sets</h2></div></div><div class="frame">
+<section class="step" id="step-22" aria-labelledby="step-22-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 22 of 25</p><h3 id="step-22-title">Mailboxes for reminders</h3><p>An administrator names an office mailbox for an agency, or for one permit type. It gets at most one email a day. A person&#x27;s own address does not belong here.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 22"><div class="canvas"><img src="screen-22.png" width="775" height="129" alt="The staff page Mailboxes: a table with a row for each mailbox, giving its address, its agency, its permit type, whether it is active and when it was last sent an email." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-23">Next: Reviewers and their teams</a></p></section>
+<section class="step" id="step-23" aria-labelledby="step-23-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 23 of 25</p><h3 id="step-23-title">Reviewers and their teams</h3><p>A load adds each reviewer that a file names, by the code the file uses. An administrator puts each in a team and may type a name to show in place of the code. No reviewer is ever public.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 23"><div class="canvas"><img src="screen-23.png" width="1015" height="420" alt="The staff page Reviewers: a table with a row for each reviewer, giving the code from the file, a box for a name, a team to choose and the feed it came from." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-24">Next: Teams and their managers</a></p></section>
+<section class="step" id="step-24" aria-labelledby="step-24-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 24 of 25</p><h3 id="step-24-title">Teams and their managers</h3><p>An administrator names each team&#x27;s managers. Only they see that team&#x27;s reviewers, on the page My teams. A manager must first have a staff login.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 24"><div class="canvas"><img src="screen-24.png" width="881" height="437" alt="The settings of one team: a box for its name and a list from which to choose its managers, with Save buttons below." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-25">Next: Staff logins</a></p></section>
+<section class="step" id="step-25" aria-labelledby="step-25-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 25 of 25</p><h3 id="step-25-title">Staff logins</h3><p>An administrator adds each member of staff and says what the login may open. Groups hold the permissions for a role, such as data steward, so they are set once.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 25"><div class="canvas"><img src="screen-25.png" width="775" height="188" alt="The staff page Users: a table with a row for each login, giving the user name, the email address, the name and whether the login may open the staff pages." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#next">Next: what to do now</a></p></section>
+</div>
+</main>
+<footer class="close" id="next" aria-labelledby="next-title">
+  <div class="frame">
+    <h2 id="next-title">Three things to do now</h2>
+    <ol class="actions">
+      <li>
+        <h3>Send one list</h3>
+        <p>Pick one permit type. Export the five columns. Leave out names. You will see your own applications on a private page before anything is public.</p>
+      </li>
+      <li>
+        <h3>Ask for the rest</h3>
+        <p>Write to the person who sent you this page, or to the Foundation. Ask for the adoption guide, the legal and IT checklists, and the software.</p>
+      </li>
+      <li>
+        <h3>See it run</h3>
+        <p>Ask for a session. Someone will run the tracker on your own list while you watch.</p>
+      </li>
+    </ol>
+    <p class="then"><span class="label">Next page</span> <a href="start.html">A first file: From an exported list to a public page</a></p>
+    <div class="foot">
+      <span class="logomark" aria-hidden="true"><svg width="900" height="1081" viewBox="0 0 900 1081" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M459.238 0.820312L899.028 540.82L459.238 1080.82V0.820312Z" fill="#FFFFFF"/>
+<path d="M0 0.820312L439.78 540.82L0 1080.82V0.820312Z" fill="#FFFFFF"/>
+</svg>
+</span>
+      <div>
+        <p class="contact"><a href="https://www.thefai.org">www.thefai.org</a> &middot; 1255 Union Street NE, Floor 7, Washington, D.C. 20002</p>
+        <p>The Foundation for American Innovation wrote the tracker. A state that runs it hosts its own data, and the Foundation has no access to it.</p>
+        <p>The pictures show the software with its sample data. No real person, permit, agency or state appears in them.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+// Light up the part of the page that is on screen, and tie each note to its box.
+const tabs = [...document.querySelectorAll(".parts a")];
+const parts = tabs.map(tab => document.querySelector(tab.hash));
+function current() {
+  const line = innerHeight * 0.4;
+  let found = -1;
+  parts.forEach((part, place) => { if (part.getBoundingClientRect().top < line) found = place; });
+  tabs.forEach((tab, place) => place === found ? tab.setAttribute("aria-current", "true") : tab.removeAttribute("aria-current"));
+}
+addEventListener("scroll", current, { passive: true });
+current();
+// The bar of parts stays at the top of a wide window, on one line or on two. A link that is jumped to must clear it.
+const bar = document.querySelector(".parts");
+new ResizeObserver(() => {
+  document.documentElement.style.scrollPaddingTop = getComputedStyle(bar).position === "sticky" ? `${bar.offsetHeight + 21}px` : "";
+}).observe(bar);
+for (const kind of ["pointerenter", "pointerleave"]) {
+  document.querySelectorAll("[data-mark]").forEach(each => each.addEventListener(kind, () => {
+    document.querySelectorAll(`[data-mark="${each.dataset.mark}"]`).forEach(both => both.classList.toggle("on", kind === "pointerenter"));
+  }));
+}
+</script>
+</body>
+</html>
