@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Permit tracker: the screens</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A demonstration of an open-source permit status tracker for state governments, from the Foundation for American Innovation, shown with invented data. Three pages of numbered steps with pictures of the real software: a short tour, every screen that the public and agency staff see, and one agency's first files from an exported list to a public page. A near-black cover, orange bands between parts, and white pages of serif text. Also called a product tour, demo walkthrough or explainer.">
+<meta name="claude:search" content="A demonstration of an open-source permit status tracker for state governments, from the Foundation for American Innovation, shown with invented data. Three pages of numbered steps with pictures of the real software: a short tour, the screens that the public and agency staff see, and one agency's first files from an exported list to a public page. A near-black cover, orange bands between parts, and white pages of serif text. Also called a product tour, demo walkthrough or explainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap">
@@ -27,7 +27,8 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 4.25rem; scroll-behavior: smooth; }
+/* Room for the bar of parts on two lines. The script at the foot sets the exact figure. */
+html { scroll-padding-top: 7rem; scroll-behavior: smooth; }
 body { margin: 0; background: var(--white); color: var(--cod); font: 1.0625rem/1.5 var(--serif); }
 a { color: inherit; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 a:focus-visible, .screen:focus-visible, .wide:focus-visible, .typed:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
@@ -46,7 +47,6 @@ p { margin: 0; }
 .pages a:hover, .parts a:hover { border-color: var(--white); }
 .pages a[aria-current], .parts a[aria-current] { border-color: var(--orange); }
 .parts { position: sticky; top: 0; z-index: 5; background: var(--cod); color: var(--white); border-top: 1px solid var(--soft); border-bottom: 2px solid var(--orange); }
-.parts a[aria-current] { font-weight: 600; }
 
 .cover { background: var(--cod); color: var(--white); padding: 4rem 0 3.25rem; }
 .cover .frame { display: grid; gap: 1.5rem; }
@@ -79,8 +79,9 @@ p { margin: 0; }
 .phone .canvas { min-width: 0; }
 .phone .swipe { display: none; }
 .screen { align-self: start; border: 1px solid var(--timberwolf); border-top: 3px solid var(--cod); background: var(--white); overflow-x: auto; }
-.canvas { position: relative; min-width: 40rem; }
+.canvas { position: relative; }
 .swipe { display: none; color: var(--soft); font: 400 0.875rem var(--sans); padding: 0.5rem 0.75rem; border-top: 1px solid var(--timberwolf); position: sticky; left: 0; }
+.screen.scrolls .swipe, .wide.scrolls .swipe { display: block; }
 .canvas img { display: block; width: 100%; height: auto; }
 .mark { position: absolute; display: flex; align-items: flex-start; border: 2px solid var(--orange); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.9); transition: background-color 0.15s; }
 .mark.on { background: rgb(255 79 0 / 0.14); }
@@ -133,20 +134,32 @@ tbody tr:last-child td { border-bottom: 0; }
   .bar .frame, .pages, .parts .frame { gap: 0 1.5rem; }
   .pages a, .parts a { padding: 0.5rem 0 0.6rem; }
   html { scroll-padding-top: 1rem; }
+  /* A picture keeps a width at which it can be read, and says that it scrolls. */
+  .canvas { min-width: 40rem; }
   .swipe { display: block; }
+  .wide .swipe { display: none; }
+  .file .swipe { display: block; }
   .cover { padding: 2.5rem 0 2.25rem; }
   .step { padding: 2.25rem 0; }
 }
 @media (min-width: 62rem) {
   .step { grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "words shown" "notes shown" "onward shown"; }
-  .canvas { min-width: 0; }
+}
+/* Beside its words, the rows of a file would lose their last column in a window of this width. */
+@media (min-width: 62rem) and (max-width: 74.2rem) {
+  .step:has(.file) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "words" "shown" "notes" "onward"; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mark { transition: none; } }
 @media print {
   /* Browsers print no backgrounds unless asked. So the dark blocks become dark type on white paper,
      nothing scrolls, and the links that only move about the page are left out. */
-  .pages, .parts, .onward, .then, .swipe { display: none; }
-  .step { break-inside: avoid; }
+  .pages, .parts, .onward, .then, .swipe, .screen.scrolls .swipe, .wide.scrolls .swipe { display: none; }
+  .step, .part, .actions li { break-inside: avoid; }
+  .close h2 { break-after: avoid; }
+  /* The cover and its list of steps fit the first sheet. */
+  .cover { padding: 1rem 0 0.5rem; }
+  .cover h1 { font-size: 2rem; }
+  .contents { gap: 0.9rem 2.5rem; padding-top: 1rem; margin-top: 0.5rem; }
   .typed { max-height: none; overflow: visible; border: 1px solid var(--timberwolf); border-top: 3px solid var(--orange); }
   .screen, .wide { overflow: visible; }
   .canvas { min-width: 0; }
@@ -210,7 +223,7 @@ tbody tr:last-child td { border-bottom: 0; }
       <p class="label">State permitting &middot; The screens</p>
       <h1>The screens of the tracker, one by one</h1>
       <p class="lead">This page shows the pages of the software: what anyone can open, what staff see after they log in, where files come in, and what an administrator sets.</p>
-      <p class="real">Every picture shows the working software. The applications, the agencies and the state are invented. Not shown: the forms that add or change one record, the page of one load, the lists of groups and of state identities, which are empty here, the password and error pages, and a legal deadline, which appears only after a state&#x27;s counsel has signed its settings.</p>
+      <p class="real">Every picture shows the working software. The applications, the agencies and the state are invented. The pictures show the sample&#x27;s 500 applications and the eight of the Parks Agency, which the page A first file follows. Not shown, among others: the other forms that add or change one record, the list of teams, the pages that confirm a deletion or list a record&#x27;s changes, the page of one load, the lists of groups and of state identities, which are empty here, the password, logged-out and error pages, and a legal deadline. The sample state sets none, and the public sees one only after a state&#x27;s counsel has signed its settings.</p>
       <div class="contents"><div><h2><a href="#anyone">What anyone can open</a></h2><ol start="1"><li><a href="#step-1">Search</a></li><li><a href="#step-2">What each agency shares</a></li><li><a href="#step-3">One application: where it stands</a></li><li><a href="#step-4">One application: each step against its target</a></li><li><a href="#step-5">One application: changes of status</a></li><li><a href="#step-6">The same page on a phone</a></li><li><a href="#step-7">Download the data</a></li><li><a href="#step-8">The same records for other software</a></li></ol></div><div><h2><a href="#staff">What staff see</a></h2><ol start="9"><li><a href="#step-9">Log in</a></li><li><a href="#step-10">The first staff page</a></li><li><a href="#step-11">Work waiting</a></li><li><a href="#step-12">Late, or due soon</a></li><li><a href="#step-13">Time taken</a></li><li><a href="#step-14">Time taken at each step</a></li><li><a href="#step-15">My teams</a></li></ol></div><div><h2><a href="#files">Where files come in</a></h2><ol start="16"><li><a href="#step-16">Feeds</a></li><li><a href="#step-17">A feed&#x27;s settings</a></li><li><a href="#step-18">Upload a file</a></li><li><a href="#step-19">The result of a check</a></li><li><a href="#step-20">A file that is held</a></li><li><a href="#step-21">The log of loads</a></li></ol></div><div><h2><a href="#setup">What an administrator sets</a></h2><ol start="22"><li><a href="#step-22">Mailboxes for reminders</a></li><li><a href="#step-23">Reviewers and their teams</a></li><li><a href="#step-24">Teams and their managers</a></li><li><a href="#step-25">Staff logins</a></li></ol></div></div>
     </div>
   </div>
@@ -237,8 +250,8 @@ tbody tr:last-child td { border-bottom: 0; }
     &quot;locality&quot;: &quot;Larch County&quot;,
     &quot;original_target_date&quot;: &quot;2027-02-13&quot;
   },
-  &quot;data_date&quot;: &quot;2026-12-20&quot;,
-  &quot;refreshed&quot;: &quot;2026-12-20T01:09:56.694Z&quot;,
+  &quot;data_date&quot;: &quot;2026-12-21&quot;,
+  &quot;refreshed&quot;: &quot;2026-12-21T22:27:15.352Z&quot;,
   &quot;stale&quot;: false,
   &quot;events&quot;: [
     {
@@ -304,9 +317,9 @@ tbody tr:last-child td { border-bottom: 0; }
   ],
   &quot;targets&quot;: [],
   &quot;worked_out&quot;: {
-    &quot;days_elapsed&quot;: 65,
+    &quot;days_elapsed&quot;: 66,
     &quot;days_by_party&quot;: {
-      &quot;agency&quot;: 42,
+      &quot;agency&quot;: 43,
       &quot;applicant&quot;: 23
     },
     &quot;original_target_date&quot;: &quot;2027-02-13&quot;,
@@ -346,7 +359,7 @@ tbody tr:last-child td { border-bottom: 0; }
 }</pre></div></div><p class="onward"><a href="#step-9">Next: Log in</a></p></section>
 </div>
 <div class="part" id="staff"><div class="frame"><h2><span class="label">Part 2 of 4</span> What staff see</h2></div></div><div class="frame">
-<section class="step" id="step-9" aria-labelledby="step-9-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 9 of 25</p><h3 id="step-9-title">Log in</h3><p>Staff pages sit behind a login. A password has at least 15 characters. A state can turn on single sign-on, and passwords then stop working.</p></div><figure class="screen phone" tabindex="0" aria-label="Picture for step 9"><div class="canvas"><img src="screen-9.png" width="394" height="301" alt="The staff login page: a box for the user name, a box for the password, and a Log in button." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-10">Next: The first staff page</a></p></section>
+<section class="step" id="step-9" aria-labelledby="step-9-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 9 of 25</p><h3 id="step-9-title">Log in</h3><p>Staff pages sit behind a login. A password has at least 15 characters. A state can turn on single sign-on, and passwords then stop working.</p></div><figure class="screen phone" tabindex="0" aria-label="Picture for step 9"><div class="canvas"><img src="screen-9.png" width="394" height="322" alt="The staff login page: a box for the user name, a box for the password, and a Log in button." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-10">Next: The first staff page</a></p></section>
 <section class="step" id="step-10" aria-labelledby="step-10-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 10 of 25</p><h3 id="step-10-title">The first staff page</h3><p>It links to the reports, and lists what this login may open. An administrator sets that for each login. This login is an administrator&#x27;s, so the list is complete.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 10"><div class="canvas"><img src="screen-10.png" width="680" height="574" alt="The first staff page. Links to Work waiting, Time taken and My teams stand above lists headed Authentication and authorization, Staff and Store, each with its pages." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-11">Next: Work waiting</a></p></section>
 <section class="step" id="step-11" aria-labelledby="step-11-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 11 of 25</p><h3 id="step-11-title">Work waiting</h3><p>One row for each step of each permit type: who holds it, how many are open, how many are late, and how long the oldest has waited. It can show one agency or all.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 11"><div class="canvas"><img src="screen-11.png" width="940" height="670" alt="The staff report Work waiting, showing one agency: a table with a row for each step of each permit type, who holds it, how many are open, how many are late, and the median and longest days open." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-12">Next: Late, or due soon</a></p></section>
 <section class="step" id="step-12" aria-labelledby="step-12-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 12 of 25</p><h3 id="step-12-title">Late, or due soon</h3><p>Lower on the same page, a list names each application that is late or due within 14 days. It includes legal deadlines, even one that the state keeps off the public pages.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 12"><div class="canvas"><img src="screen-12.png" width="940" height="430" alt="A table headed Late, or due within 14 days. Each row gives an application, its permit type, what is due, who holds it, the due date and the days late." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-13">Next: Time taken</a></p></section>
@@ -357,15 +370,15 @@ tbody tr:last-child td { border-bottom: 0; }
 <div class="part" id="files"><div class="frame"><h2><span class="label">Part 3 of 4</span> Where files come in</h2></div></div><div class="frame">
 <section class="step" id="step-16" aria-labelledby="step-16-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 16 of 25</p><h3 id="step-16-title">Feeds</h3><p>A feed is one file that an agency sends again and again. The list gives each feed&#x27;s agency and the date of its data, with a link to upload the next file.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 16"><div class="canvas"><img src="screen-16.png" width="881" height="162" alt="The staff page Feeds: a table with a row for each feed, giving its name, its agency, the date of its data and a link to upload a file." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-17">Next: A feed&#x27;s settings</a></p></section>
 <section class="step" id="step-17" aria-labelledby="step-17-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 17 of 25</p><h3 id="step-17-title">A feed&#x27;s settings</h3><p>Each feed has a short name, the agency&#x27;s name as the public should see it, and a box for a column map. The map says which of the agency&#x27;s columns holds which field.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 17"><div class="canvas"><img src="screen-17.png" width="881" height="520" alt="The settings of one feed: boxes for its name, its agency and its column map, with Save buttons below." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-18">Next: Upload a file</a></p></section>
-<section class="step" id="step-18" aria-labelledby="step-18-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 18 of 25</p><h3 id="step-18-title">Upload a file</h3><p>Choose the applications file, and a file of dated steps if there is one. Files may be CSV or Excel, up to 50 MB each. Give the date of the data. Then check, or load.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 18"><div class="canvas"><img src="screen-18.png" width="881" height="367" alt="The staff upload page: places to choose an applications file and a file of dated steps, a box for the date of the data, and two buttons, Check only and Load." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-19">Next: The result of a check</a></p></section>
+<section class="step" id="step-18" aria-labelledby="step-18-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 18 of 25</p><h3 id="step-18-title">Upload a file</h3><p>Choose the applications file, and a file of dated steps if there is one. Files may be CSV or Excel, up to 50 MB each. Give the date of the data. Then check, or load.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 18"><div class="canvas"><img src="screen-18.png" width="881" height="380" alt="The staff upload page: places to choose an applications file and a file of dated steps, a box for the date of the data, and two buttons, Check only and Load." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-19">Next: The result of a check</a></p></section>
 <section class="step" id="step-19" aria-labelledby="step-19-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 19 of 25</p><h3 id="step-19-title">The result of a check</h3><p>A check changes nothing. It says what a load would add, change and remove, counts the problems by kind, and lists the first 100 by row.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 19"><div class="canvas"><img src="screen-19.png" width="881" height="442" alt="The staff upload page after checking a file. It says nothing was changed and what loading the file would do, counts the problems of each kind, and lists the first of them, each with its row." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-20">Next: A file that is held</a></p></section>
-<section class="step" id="step-20" aria-labelledby="step-20-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 20 of 25</p><h3 id="step-20-title">A file that is held</h3><p>A file that drops more than 10 percent of a feed&#x27;s applications, and at least 5, changes nothing. The page says how many are missing. To take them off the site, a person chooses the file again and ticks a box.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 20"><div class="canvas"><img src="screen-20.png" width="881" height="480" alt="The staff upload page after a file was held. A note says that nothing was changed and how many applications are missing from the file. The form below it now has a box to tick: Take the missing applications off the site." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-21">Next: The log of loads</a></p></section>
+<section class="step" id="step-20" aria-labelledby="step-20-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 20 of 25</p><h3 id="step-20-title">A file that is held</h3><p>A file that drops more than 10 percent of a feed&#x27;s applications, and at least 5, changes nothing. The page says how many are missing. To take them off the site, a person chooses the file again and ticks a box.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 20"><div class="canvas"><img src="screen-20.png" width="881" height="493" alt="The staff upload page after a file was held. A note says that nothing was changed and how many applications are missing from the file. The form below it now has a box to tick: Take the missing applications off the site." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-21">Next: The log of loads</a></p></section>
 <section class="step" id="step-21" aria-labelledby="step-21-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 21 of 25</p><h3 id="step-21-title">The log of loads</h3><p>Every load is on record: when it came, by which route, what it changed, and the share of its rows that had a problem. A held file is marked.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 21"><div class="canvas"><img src="screen-21.png" width="1015" height="316" alt="The staff page Loads: a table with a row for each file loaded, giving its feed, the date of its data, what it changed or that it was held, the problems found, the share of rows with a problem, when it came, who loaded it and by which route." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-22">Next: Mailboxes for reminders</a></p></section>
 </div>
 <div class="part" id="setup"><div class="frame"><h2><span class="label">Part 4 of 4</span> What an administrator sets</h2></div></div><div class="frame">
 <section class="step" id="step-22" aria-labelledby="step-22-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 22 of 25</p><h3 id="step-22-title">Mailboxes for reminders</h3><p>An administrator names an office mailbox for an agency, or for one permit type. It gets at most one email a day. A person&#x27;s own address does not belong here.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 22"><div class="canvas"><img src="screen-22.png" width="775" height="129" alt="The staff page Mailboxes: a table with a row for each mailbox, giving its address, its agency, its permit type, whether it is active and when it was last sent an email." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-23">Next: Reviewers and their teams</a></p></section>
 <section class="step" id="step-23" aria-labelledby="step-23-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 23 of 25</p><h3 id="step-23-title">Reviewers and their teams</h3><p>A load adds each reviewer that a file names, by the code the file uses. An administrator puts each in a team and may type a name to show in place of the code. No reviewer is ever public.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 23"><div class="canvas"><img src="screen-23.png" width="1015" height="420" alt="The staff page Reviewers: a table with a row for each reviewer, giving the code from the file, a box for a name, a team to choose and the feed it came from." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-24">Next: Teams and their managers</a></p></section>
-<section class="step" id="step-24" aria-labelledby="step-24-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 24 of 25</p><h3 id="step-24-title">Teams and their managers</h3><p>An administrator names each team&#x27;s managers. Only they see that team&#x27;s reviewers, on the page My teams. A manager must first have a staff login.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 24"><div class="canvas"><img src="screen-24.png" width="881" height="437" alt="The settings of one team: a box for its name and a list from which to choose its managers, with Save buttons below." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-25">Next: Staff logins</a></p></section>
+<section class="step" id="step-24" aria-labelledby="step-24-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 24 of 25</p><h3 id="step-24-title">Teams and their managers</h3><p>An administrator names each team&#x27;s managers. Only they and the site&#x27;s administrators see that team&#x27;s reviewers, on the page My teams. A manager must first have a staff login.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 24"><div class="canvas"><img src="screen-24.png" width="881" height="437" alt="The settings of one team: a box for its name and a list from which to choose its managers, with Save buttons below." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-25">Next: Staff logins</a></p></section>
 <section class="step" id="step-25" aria-labelledby="step-25-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 25 of 25</p><h3 id="step-25-title">Staff logins</h3><p>An administrator adds each member of staff and says what the login may open. Groups hold the permissions for a role, such as data steward, so they are set once.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 25"><div class="canvas"><img src="screen-25.png" width="775" height="188" alt="The staff page Users: a table with a row for each login, giving the user name, the email address, the name and whether the login may open the staff pages." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#next">Next: what to do now</a></p></section>
 </div>
 </main>
@@ -418,6 +431,10 @@ const bar = document.querySelector(".parts");
 new ResizeObserver(() => {
   document.documentElement.style.scrollPaddingTop = getComputedStyle(bar).position === "sticky" ? `${bar.offsetHeight + 21}px` : "";
 }).observe(bar);
+// A picture or a table that scrolls sideways says so, at any width.
+const boxes = [...document.querySelectorAll(".screen, .wide")];
+const fit = new ResizeObserver(() => boxes.forEach(box => box.classList.toggle("scrolls", box.scrollWidth > box.clientWidth + 1)));
+boxes.forEach(box => fit.observe(box));
 for (const kind of ["pointerenter", "pointerleave"]) {
   document.querySelectorAll("[data-mark]").forEach(each => each.addEventListener(kind, () => {
     document.querySelectorAll(`[data-mark="${each.dataset.mark}"]`).forEach(both => both.classList.toggle("on", kind === "pointerenter"));
