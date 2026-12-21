@@ -139,6 +139,8 @@ tbody tr:last-child td { border-bottom: 0; }
   .swipe { display: block; }
   .wide .swipe { display: none; }
   .file .swipe { display: block; }
+  /* On a small picture a number at the left would hide the heading it stands on. */
+  .mark.left b { margin-top: -1.7rem; }
   .cover { padding: 2.5rem 0 2.25rem; }
   .step { padding: 2.25rem 0; }
 }
@@ -154,7 +156,10 @@ tbody tr:last-child td { border-bottom: 0; }
   /* Browsers print no backgrounds unless asked. So the dark blocks become dark type on white paper,
      nothing scrolls, and the links that only move about the page are left out. */
   .pages, .parts, .onward, .then, .swipe, .screen.scrolls .swipe, .wide.scrolls .swipe { display: none; }
-  .step, .part, .actions li { break-inside: avoid; }
+  .step, .part, .actions li, .close { break-inside: avoid; }
+  /* A tall picture is made small enough to share a sheet with its words and its notes. */
+  .canvas { width: fit-content; margin: 0 auto; }
+  .canvas img { width: auto; max-width: 100%; max-height: 6in; }
   .close h2 { break-after: avoid; }
   /* The cover and its list of steps fit the first sheet. */
   .cover { padding: 1rem 0 0.5rem; }
@@ -173,6 +178,8 @@ tbody tr:last-child td { border-bottom: 0; }
   .mark b, .notes li::before { border: 2px solid var(--orange); }
 }
 </style>
+<!-- With scripts off nothing measures a table, so a narrow window says that it may scroll. -->
+<noscript><style>@media screen and (max-width: 51rem) { .wide .swipe { display: block; } }</style></noscript>
 </head>
 <body>
 <header class="bar">
@@ -251,7 +258,7 @@ tbody tr:last-child td { border-bottom: 0; }
     &quot;original_target_date&quot;: &quot;2027-02-13&quot;
   },
   &quot;data_date&quot;: &quot;2026-12-21&quot;,
-  &quot;refreshed&quot;: &quot;2026-12-21T22:27:15.352Z&quot;,
+  &quot;refreshed&quot;: &quot;2026-12-21T23:11:19.450Z&quot;,
   &quot;stale&quot;: false,
   &quot;events&quot;: [
     {
@@ -378,7 +385,7 @@ tbody tr:last-child td { border-bottom: 0; }
 <div class="part" id="setup"><div class="frame"><h2><span class="label">Part 4 of 4</span> What an administrator sets</h2></div></div><div class="frame">
 <section class="step" id="step-22" aria-labelledby="step-22-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 22 of 25</p><h3 id="step-22-title">Mailboxes for reminders</h3><p>An administrator names an office mailbox for an agency, or for one permit type. It gets at most one email a day. A person&#x27;s own address does not belong here.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 22"><div class="canvas"><img src="screen-22.png" width="775" height="129" alt="The staff page Mailboxes: a table with a row for each mailbox, giving its address, its agency, its permit type, whether it is active and when it was last sent an email." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-23">Next: Reviewers and their teams</a></p></section>
 <section class="step" id="step-23" aria-labelledby="step-23-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 23 of 25</p><h3 id="step-23-title">Reviewers and their teams</h3><p>A load adds each reviewer that a file names, by the code the file uses. An administrator puts each in a team and may type a name to show in place of the code. No reviewer is ever public.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 23"><div class="canvas"><img src="screen-23.png" width="1015" height="420" alt="The staff page Reviewers: a table with a row for each reviewer, giving the code from the file, a box for a name, a team to choose and the feed it came from." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-24">Next: Teams and their managers</a></p></section>
-<section class="step" id="step-24" aria-labelledby="step-24-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 24 of 25</p><h3 id="step-24-title">Teams and their managers</h3><p>An administrator names each team&#x27;s managers. Only they and the site&#x27;s administrators see that team&#x27;s reviewers, on the page My teams. A manager must first have a staff login.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 24"><div class="canvas"><img src="screen-24.png" width="881" height="437" alt="The settings of one team: a box for its name and a list from which to choose its managers, with Save buttons below." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-25">Next: Staff logins</a></p></section>
+<section class="step" id="step-24" aria-labelledby="step-24-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 24 of 25</p><h3 id="step-24-title">Teams and their managers</h3><p>An administrator names each team&#x27;s managers. Only they and the site&#x27;s administrators see figures for that team&#x27;s reviewers, on the page My teams. A manager must first have a staff login.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 24"><div class="canvas"><img src="screen-24.png" width="881" height="437" alt="The settings of one team: a box for its name and a list from which to choose its managers, with Save buttons below." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#step-25">Next: Staff logins</a></p></section>
 <section class="step" id="step-25" aria-labelledby="step-25-title"><div class="words"><p class="count label"><span class="who who-staff">Staff only</span> Step 25 of 25</p><h3 id="step-25-title">Staff logins</h3><p>An administrator adds each member of staff and says what the login may open. Groups hold the permissions for a role, such as data steward, so they are set once.</p></div><figure class="screen" tabindex="0" aria-label="Picture for step 25"><div class="canvas"><img src="screen-25.png" width="775" height="188" alt="The staff page Users: a table with a row for each login, giving the user name, the email address, the name and whether the login may open the staff pages." loading="lazy"><div aria-hidden="true"></div></div><figcaption class="swipe">Swipe the picture sideways to see all of it.</figcaption></figure><p class="onward"><a href="#next">Next: what to do now</a></p></section>
 </div>
 </main>
